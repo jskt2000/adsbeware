@@ -116,4 +116,41 @@ const ART = {
       <rect x="88" y="130" width="64" height="8" rx="4" fill="#334155" />
     </g>
   ),
+  // Orlando Special: steam laptop, soda "coffee" machine, power-bank fidget
+  // spinner, and a three-wheeled skateboard with a screen.
+  bundle: (c) => (
+    <g>
+      {/* Steam-and-coal laptop (top left) */}
+      <rect x="30" y="34" width="10" height="20" fill="#475569" />
+      <circle cx="35" cy="26" r="6" fill="#cbd5e1" />
+      <circle cx="44" cy="18" r="5" fill="#e2e8f0" />
+      <rect x="28" y="52" width="70" height="44" rx="5" fill="#1e293b" />
+      <rect x="33" y="57" width="60" height="34" rx="2" fill={c} opacity="0.85" />
+      <path d="M20 97 H106 L101 105 H25Z" fill="#94a3b8" />
+      <rect x="44" y="100" width="12" height="4" rx="1" fill="#111827" />
+      {/* Soda "coffee" machine (top right) */}
+      <rect x="150" y="28" width="56" height="74" rx="6" fill="#334155" />
+      <rect x="157" y="35" width="42" height="12" rx="3" fill="#94a3b8" />
+      <rect x="162" y="56" width="32" height="34" rx="2" fill="#0f172a" />
+      <path d="M170 68 H186 L184 88 H172Z" fill="#fff" />
+      <rect x="172" y="74" width="12" height="13" fill="#7c2d12" />
+      <circle cx="176" cy="79" r="1.2" fill="#fff" />
+      <circle cx="180" cy="83" r="1" fill="#fff" />
+      <circle cx="178" cy="76" r="0.9" fill="#fff" />
+      {/* Power-bank fidget spinner (center) */}
+      <g transform="translate(124 76)">
+        {[0, 120, 240].map((a) => (
+          <circle key={a} cx={14 * Math.cos(((a - 90) * Math.PI) / 180)} cy={14 * Math.sin(((a - 90) * Math.PI) / 180)} r="9" fill={c} />
+        ))}
+        <circle r="8" fill="#1e293b" />
+        <path d="M1 -5 L-3 1 H0 L-1 5 L3 -1 H0Z" fill="#facc15" />
+      </g>
+      {/* Three-wheeled skateboard with a screen (bottom) */}
+      <path d="M40 128 H200 Q210 128 208 134 L204 138 H36 L32 134 Q30 128 40 128Z" fill="#1e293b" />
+      <rect x="96" y="130" width="48" height="6" rx="1.5" fill={c} />
+      <circle cx="60" cy="146" r="7" fill="#f8fafc" stroke="#475569" strokeWidth="3" />
+      <circle cx="120" cy="146" r="7" fill="#f8fafc" stroke="#475569" strokeWidth="3" />
+      <circle cx="180" cy="146" r="7" fill="#f8fafc" stroke="#475569" strokeWidth="3" />
+    </g>
+  ),
 };

@@ -4,10 +4,31 @@ import { CATEGORIES, getProduct } from '../data/products.js';
 import { navigate } from '../lib/router.js';
 import { useStore } from '../state/StoreContext.jsx';
 
+// Easter egg: clicking the logo makes the cart icon bounce and say "Yippee!".
+// The link still navigates home as usual.
 export function Logo() {
+  const [yippee, setYippee] = useState(0);
+  useEffect(() => {
+    if (!yippee) return undefined;
+    const id = setTimeout(() => setYippee(0), 1400);
+    return () => clearTimeout(id);
+  }, [yippee]);
+
   return (
-    <a href="#/" className="logo" aria-label="CircuitCart home">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+    <a href="#/" className="logo" aria-label="CircuitCart home" onClick={() => setYippee(Date.now())}>
+      {yippee > 0 && (
+        <span className="logo-yippee" key={`balloon-${yippee}`} aria-hidden="true">
+          Yippee!
+        </span>
+      )}
+      <svg
+        key={`icon-${yippee}`}
+        className={yippee ? 'logo-bounce' : undefined}
+        width="30"
+        height="30"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+      >
         <rect width="32" height="32" rx="7" fill="#1d4ed8" />
         <path d="M8 10h16l-2.3 10H10.3z" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinejoin="round" />
         <circle cx="12" cy="24.5" r="1.9" fill="#fff" />
@@ -17,6 +38,74 @@ export function Logo() {
         Circuit<strong>Cart</strong>
       </span>
     </a>
+  );
+}
+
+// Easter egg: pressing "y" 20 times in a row shows an angry face.
+// Presses only count outside text fields; any other key resets the streak,
+// and held-down auto-repeat doesn't count.
+const Y_PRESSES_TO_ANGER = 20;
+const ANGRY_SHOW_MS = 2500;
+
+function isTypingTarget(el) {
+  if (!el || !(el instanceof Element)) return false;
+  if (el.isContentEditable) return true;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (tag === 'INPUT') {
+    const nonText = ['button', 'checkbox', 'radio', 'submit', 'reset', 'range', 'color', 'file', 'image'];
+    return !nonText.includes((el.type || '').toLowerCase());
+  }
+  return false;
+}
+
+export function AngryFace() {
+  const [angry, setAngry] = useState(false);
+  const count = useRef(0);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) {
+        count.current = 0;
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'y' || e.key === 'Y') {
+        if (e.repeat) return;
+        count.current += 1;
+        if (count.current >= Y_PRESSES_TO_ANGER) {
+          count.current = 0;
+          setAngry(Date.now());
+        }
+      } else if (e.key !== 'Shift') {
+        count.current = 0;
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!angry) return undefined;
+    const id = setTimeout(() => setAngry(false), ANGRY_SHOW_MS);
+    return () => clearTimeout(id);
+  }, [angry]);
+
+  if (!angry) return null;
+  return (
+    <div className="angry-egg" key={angry} role="status" aria-live="assertive" onClick={() => setAngry(false)}>
+      <div className="angry-egg-card">
+        <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#ef4444" stroke="#991b1b" strokeWidth="4" />
+          <path d="M28 40 L52 50" stroke="#1f2937" strokeWidth="6" strokeLinecap="round" />
+          <path d="M92 40 L68 50" stroke="#1f2937" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="44" cy="58" r="6" fill="#1f2937" />
+          <circle cx="76" cy="58" r="6" fill="#1f2937" />
+          <path d="M38 92 Q60 74 82 92" fill="none" stroke="#1f2937" strokeWidth="6" strokeLinecap="round" />
+        </svg>
+        <p>Stop it!</p>
+      </div>
+    </div>
   );
 }
 

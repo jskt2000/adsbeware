@@ -4,7 +4,7 @@ import Extension from './adsbeware/Extension.jsx';
 import DemoControls from './demo/DemoControls.jsx';
 import { useRoute } from './lib/router.js';
 import { StoreProvider, useStore } from './state/StoreContext.jsx';
-import { Footer, Header, Toast } from './store/Layout.jsx';
+import { AngryFace, Footer, Header, Toast } from './store/Layout.jsx';
 import { NewsletterModal, PromoModal } from './store/Popups.jsx';
 import { Deals, Home, Listing } from './screens/Catalog.jsx';
 import { Cart, Checkout } from './screens/CartCheckout.jsx';
@@ -72,6 +72,7 @@ function Shell() {
       <PromoModal />
       <DemoControls open={demoOpen} onClose={() => setDemoOpen(false)} />
       <Extension />
+      <AngryFace />
     </>
   );
 }

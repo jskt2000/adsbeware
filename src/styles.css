@@ -81,6 +81,61 @@ main { outline: none; min-height: 60vh; }
 .header-main { display: flex; align-items: center; gap: 20px; padding-top: 12px; padding-bottom: 12px; }
 .logo { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-size: 1.3rem; letter-spacing: -0.01em; }
 .logo strong { color: #7aa7ff; }
+/* Logo easter egg: bounce + "Yippee!" speech balloon */
+.logo { position: relative; }
+.logo svg { flex-shrink: 0; }
+.logo-bounce { animation: logo-bounce 0.9s ease-out; }
+@keyframes logo-bounce {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-12px); }
+  40% { transform: translateY(0); }
+  55% { transform: translateY(-6px); }
+  70% { transform: translateY(0); }
+  82% { transform: translateY(-2px); }
+}
+.logo-yippee {
+  position: absolute; left: 0; top: calc(100% + 10px); z-index: 50;
+  padding: 5px 10px; border-radius: 12px;
+  background: #fff; color: #1d4ed8; font-size: 0.85rem; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); pointer-events: none;
+  animation: logo-yippee 1.4s ease-out forwards;
+}
+.logo-yippee::before {
+  content: ''; position: absolute; left: 10px; top: -6px;
+  border: 6px solid transparent; border-top: 0; border-bottom-color: #fff;
+}
+/* "y" x20 easter egg: angry face */
+.angry-egg {
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: center;
+  background: rgba(0, 0, 0, 0.35); cursor: pointer;
+  animation: angry-fade 2.5s ease-out forwards;
+}
+.angry-egg-card { text-align: center; animation: angry-shake 0.5s ease-in-out 3; }
+.angry-egg-card p {
+  margin: 10px 0 0; color: #fff; font-size: 2.2rem; font-weight: 900; letter-spacing: 0.02em;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+@keyframes angry-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-10px) rotate(-6deg); }
+  40% { transform: translateX(10px) rotate(6deg); }
+  60% { transform: translateX(-8px) rotate(-4deg); }
+  80% { transform: translateX(8px) rotate(4deg); }
+}
+@keyframes angry-fade {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes logo-yippee {
+  0% { opacity: 0; transform: translateY(4px) scale(0.7); }
+  15% { opacity: 1; transform: translateY(0) scale(1.08); }
+  25% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .search { flex: 1; display: flex; max-width: 560px; }
 .search input {
   flex: 1; min-width: 0; border: 0; border-radius: 10px 0 0 10px; padding: 10px 14px; background: #fff; color: var(--ink);
@@ -108,7 +163,7 @@ main { outline: none; min-height: 60vh; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .hero-art .art { max-width: 380px; margin-left: auto; }
 .section-h { font-size: 1.25rem; margin: 28px 0 14px; }
-.cat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cat-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .cat-tile {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--ink);
   display: flex; flex-direction: column; gap: 2px; transition: border-color 0.15s;

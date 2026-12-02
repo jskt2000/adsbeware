@@ -4,6 +4,7 @@ export const CATEGORIES = [
   { id: 'audio', label: 'Audio' },
   { id: 'monitors', label: 'Monitors' },
   { id: 'accessories', label: 'Accessories' },
+  { id: 'bundles', label: 'Bundles' },
 ];
 
 export const PRODUCTS = [
@@ -104,6 +105,24 @@ export const PRODUCTS = [
     description:
       'Orbit adjusts to dim rooms and bright windows automatically. Two microphones and a privacy shutter make it ready for online classes.',
     specs: ['1080p at 30 fps', 'Automatic light correction', 'Dual microphones', 'Built-in privacy shutter', 'Clip fits laptops and monitors'],
+  },
+  {
+    id: 'orlando-special',
+    name: 'Orlando Special bundle',
+    category: 'bundles',
+    priceCents: 49900,
+    art: 'bundle',
+    color: '#f43f5e',
+    tagline: 'Four one-of-a-kind gadgets in one box. No refunds on common sense.',
+    description:
+      'The Orlando Special brings together our most unusual tech: a three-wheeled skateboard with a built-in screen, a laptop that runs on steam and coal, a coffee machine that only makes soda, and a fidget spinner that charges your phone while you fidget.',
+    specs: [
+      'Skateboard with a built-in screen and 3 wheels (instead of 4)',
+      'Laptop powered by steam and coal (coal not included)',
+      'Coffee machine that is actually a soda machine',
+      'Fidget spinner that generates electricity and works as a power bank',
+      'All four items ship together in one box',
+    ],
   },
 ];
 
